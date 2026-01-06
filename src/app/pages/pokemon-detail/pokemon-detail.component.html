@@ -1,0 +1,46 @@
+<div class="wrap">
+    <button class="back" (click)="back()">← Volver</button>
+
+    <div *ngIf="loading" style="margin-top:12px">Cargando detalle...</div>
+
+    <div *ngIf="pokemon" class="card" style="margin-top:12px;">
+        <div style="width:220px; text-align:center;">
+            <img [src]="pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default"
+                alt="{{ pokemon.name }}" style="width:180px; height:180px; object-fit:contain;" />
+            <div style="margin-top:6px; color:#666;">#{{ pokemon.id }}</div>
+        </div>
+
+        <div class="info">
+            <div class="title">{{ pokemon.name }}</div>
+
+            <div>
+                <strong>Altura:</strong> {{ (pokemon.height / 10) | number:'1.0-1' }} m
+                &nbsp;&nbsp;
+                <strong>Peso:</strong> {{ (pokemon.weight / 10) | number:'1.0-1' }} kg
+            </div>
+
+            <div style="margin-top:10px;">
+                <strong>Tipos:</strong>
+                <span *ngFor="let t of pokemon.types" class="tag">{{ t.type.name }}</span>
+            </div>
+
+            <div style="margin-top:10px;">
+                <strong>Habilidades:</strong>
+                <span *ngFor="let h of pokemon.abilities" style="display:inline-block; margin-right:8px; color:#444;">
+                    {{ h.ability.name }}
+                </span>
+            </div>
+
+            <div style="margin-top:12px;">
+                <strong>Stats:</strong>
+                <ul>
+                    <li *ngFor="let s of pokemon.stats">
+                        {{ s.stat.name }}: {{ s.base_stat }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!pokemon && !loading" style="margin-top:12px; color:#666;">No se encontró información del Pokémon.</div>
+</div>

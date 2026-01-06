@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="header">
+        <h1>Pokedex</h1>
+
+        <div class="controls">
+            <input class="search" placeholder="Buscar por nombre..." [(ngModel)]="search"
+                (ngModelChange)="onSearchChange()" />
+            <button class="btn" (click)="prevPage()" [disabled]="offset===0">Anterior</button>
+            <button class="btn" (click)="nextPage()" [disabled]="offset + limit >= totalCount">Siguiente</button>
+            <div class="page-info">{{ showingText() }}</div>
+        </div>
+    </div>
+
+    <div *ngIf="loading">Cargando Pokémon...</div>
+
+    <div class="grid" *ngIf="!loading">
+        <a *ngFor="let p of filtered" [routerLink]="['/pokemon', p.name]" class="card" role="button">
+            <img [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + getPokemonId(p.url) + '.png'"
+                alt="{{ p.name }}" />
+            <div class="name">{{ p.name }}</div>
+        </a>
+    </div>
+
+    <div *ngIf="!loading && filtered.length === 0" style="margin-top:16px; color:#666;">
+        No se encontraron Pokémon en esta página.
+    </div>
+</div>
